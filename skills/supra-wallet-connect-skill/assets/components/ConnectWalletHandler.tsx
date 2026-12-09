@@ -4,8 +4,6 @@ import { Button } from '@/components/ui/button';
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from '@/components/ui/dialog';
 import useSupraWallet from '@/hooks/useSupraWallet';
 import { isHandheldBrowser, starkeyDappBrowserUrl } from '@/lib/starkey-link';
-import logo from '@/public/main/icon.png';
-import starkeyIcon from '@/public/walletIcons/Starkey.png';
 import { VisuallyHidden } from "@radix-ui/react-visually-hidden";
 import { motion } from 'framer-motion';
 import {
@@ -49,16 +47,53 @@ export interface ConnectWalletHandlerProps {
   }) => React.ReactNode;
 }
 
+
+/**
+ * Inline placeholder icons.
+ *
+ * The modal previously imported wallet/app icon image files that are not
+ * shipped with this skill, so copying the component broke the build until
+ * the user sourced those files. These self-contained SVGs keep the copied
+ * component building out of the box;
+ * swap them for brand-approved Starkey artwork and your own app logo when
+ * you have them.
+ */
+const StarkeyIcon: React.FC = () => (
+  <svg
+    viewBox="0 0 40 40"
+    className="w-10 h-10 rounded-full"
+    role="img"
+    aria-label="Starkey Wallet"
+  >
+    <circle cx="20" cy="20" r="20" fill="#0f172a" />
+    <path
+      d="M20 8l3.1 7.6L31 16.7l-6 5.3 1.9 8L20 25.6 13.1 30 15 22l-6-5.3 7.9-1.1z"
+      fill="#facc15"
+    />
+  </svg>
+);
+
+const AppLogo: React.FC = () => (
+  <div className="flex items-center justify-center gap-2">
+    <svg viewBox="0 0 48 48" className="h-12 w-12" aria-hidden="true">
+      <rect x="4" y="4" width="40" height="40" rx="10" fill="#0f172a" />
+      <path
+        d="M24 12l10 12-10 12L14 24z"
+        fill="none"
+        stroke="#facc15"
+        strokeWidth="3"
+        strokeLinejoin="round"
+      />
+      <circle cx="24" cy="24" r="3.5" fill="#facc15" />
+    </svg>
+    <span className="text-xl font-semibold text-white">MyDApp</span>
+  </div>
+);
+
 // Wallet configuration
 const STARKEY_WALLET = {
   name: 'Starkey Wallet',
-  icon: (
-    <img
-      src={starkeyIcon.src}
-      alt="Starkey Wallet"
-      className="w-10 h-10 rounded-full"
-    />
-  ),
+  icon: <StarkeyIcon />,
   downloadUrl:
     'https://chromewebstore.google.com/detail/starkey-wallet-the-offici/hcjhpkgbmechpabifbggldplacolbkoh',
 } as const;
@@ -400,7 +435,7 @@ export const ConnectWalletHandler: React.FC<ConnectWalletHandlerProps> = ({
                 </p>
 
                 <div className="flex justify-center mb-8">
-                  <img className="h-12 w-auto mx-auto" src={logo.src} alt="MyDApp" />
+                  <AppLogo />
                 </div>
 
                 <div className="space-y-3">

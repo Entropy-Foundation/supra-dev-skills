@@ -63,19 +63,13 @@ The modal displays different content based on an internal `connectionStage` stat
 
 These stages are driven by the `presigned-state`, `postsigned-state`, and `wallet-error` window events that `useSupraWallet` dispatches — so if you bypass `ConnectWalletHandler` and build your own modal, you can listen for the same events to drive state.
 
-## Required assets
+## Icons
 
-`ConnectWalletHandler.tsx` references two images:
-
-```tsx
-import starkeyIcon from '@/public/walletIcons/Starkey.png';
-import logo from '@/public/main/icon.png';
-```
-
-You need to either:
-1. Copy these icons from the reference repo's `public/walletIcons/` and `public/main/` directories into your own `public/`
-2. Replace `logo` with your own brand logo import and the wallet icon with your own hosted version
-3. Replace the `<img>` tags with inline SVGs (removes the static import dependency entirely)
+`ConnectWalletHandler.tsx` needs no image files: the Starkey row icon and the
+app logo are inline SVG placeholders (`StarkeyIcon` and `AppLogo` at the top
+of the component), so the copied component builds with no missing-asset
+errors. Replace those placeholders with brand-approved Starkey artwork and
+your own logo when you have them.
 
 Also update the display strings that reference the reference project's branding:
 - `'MyDApp'` appears in the modal description and success state — replace with your app name
