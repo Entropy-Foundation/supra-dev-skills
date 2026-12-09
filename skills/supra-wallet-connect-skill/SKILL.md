@@ -144,7 +144,7 @@ Several values in the copied files are hardcoded to the reference project and **
   router address returns `404` on mainnet RPC. Set it to `"8"` for mainnet.
 
 **In `components/ConnectWalletHandler.tsx` (if using it):**
-- Image imports at the top reference `@/public/walletIcons/Starkey.png` and `@/public/main/icon.png`. The user must either (a) download these icons from the reference repo's `public/` directory, (b) provide their own, or (c) replace the `<img>` tags with inline SVGs. Don't leave broken image references.
+- The modal icons are inline SVG placeholders (`StarkeyIcon` and `AppLogo` in the component), so copying the component needs no image files and builds as-is. Replace them with brand-approved Starkey artwork and the app's own logo when available.
 - Branding strings like `'MyDApp'`, `'Welcome back to MyDApp'`, `'© Powered by Crystara'` should be updated.
 
 ## Step 5: Wire up the provider
